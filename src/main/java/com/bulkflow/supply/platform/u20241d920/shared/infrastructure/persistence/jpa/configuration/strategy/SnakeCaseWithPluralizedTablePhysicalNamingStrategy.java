@@ -1,28 +1,19 @@
 package com.bulkflow.supply.platform.u20241d920.shared.infrastructure.persistence.jpa.configuration.strategy;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.hibernate.boot.model.naming.Identifier;
+import org.hibernate.boot.model.naming.PhysicalNamingStrategy;
+import org.hibernate.engine.jdbc.env.spi.JdbcEnvironment;
+import static io.github.encryptorcode.pluralize.Pluralize.pluralize;
 
-import java.util.Date;
+public class SnakeCaseWithPluralizedTablePhysicalNamingStrategy implements PhysicalNamingStrategy {
+    @Override public Identifier toPhysicalCatalogName(Identifier id, JdbcEnvironment env) { return null; }
+    @Override public Identifier toPhysicalSchemaName(Identifier id, JdbcEnvironment env) { return toSnakeCase(id); }
+    @Override public Identifier toPhysicalTableName(Identifier id, JdbcEnvironment env) { return id == null ? null : toSnakeCase(Identifier.toIdentifier(pluralize(id.getText()))); }
+    @Override public Identifier toPhysicalSequenceName(Identifier id, JdbcEnvironment env) { return toSnakeCase(id); }
+    @Override public Identifier toPhysicalColumnName(Identifier id, JdbcEnvironment env) { return toSnakeCase(id); }
 
-@Getter
-@Setter
-@MappedSuperclass
-@EntityListeners(AuditingEntityListener.class)
-public abstract class SnakeCaseWithPluralizedTablePhysicalNamingStrategy {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @CreatedDate
-    @Column(nullable = false, updatable = false)
-    private Date createdAt;
-
-    @LastModifiedDate
-    @Column(nullable = false)
-    private Date updatedAt;
+    private Identifier toSnakeCase(Identifier id) {
+        return id == null ? null : Identifier.toIdentifier(id.getText().replaceAll("([a-z])([A-Z])", "$1_$2").toLowerCase());
+    }
 }
