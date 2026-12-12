@@ -1,5 +1,6 @@
 package com.bulkflow.supply.platform.u20241d920.supply.domain.model.aggregates;
 
+import com.bulkflow.supply.platform.u20241d920.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import com.bulkflow.supply.platform.u20241d920.supply.domain.model.events.DispatchOrderCreatedEvent;
 import com.bulkflow.supply.platform.u20241d920.supply.domain.model.valueobjects.DispatchStatus;
 import com.bulkflow.supply.platform.u20241d920.shared.domain.model.valueobjects.MaterialQuantity;
@@ -11,7 +12,7 @@ import java.time.ZoneId;
 
 @Getter
 @AllArgsConstructor
-public class DispatchOrder {
+public class DispatchOrder extends AbstractDomainAggregateRoot<DispatchOrder> {
     private Long id;
     private Long siloId;
     private String productionLineCode;
